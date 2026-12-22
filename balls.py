@@ -2,7 +2,7 @@
 # ignoring collision for now
 import numpy as np
 import pandas as pd
-
+import pygame
 
 def ball_create():
     """Create a number of balls as requested"""
@@ -25,3 +25,32 @@ def ball_create():
 
 ball_speed, ball_pos = ball_create()
 
+
+# setup pygame
+pygame.init()
+screen = pygame.display.set_mode((1000, 1000))
+clock = pygame.time.Clock()
+running = True
+# starting time
+dt = 0
+
+pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
+
+while running:
+  # option for quitting the game
+  for event in pygame.event.get():
+    if event.type == pygame.QUIT:
+      running = False
+  
+  # refresh screen
+  screen.fill((255, 255, 255))
+
+  # draw a ball
+  pygame.draw.circle(screen, (0, 0, 0), pos, 50)
+
+  # display ball onscreen
+  pygame.display.flip()
+
+  dt = clock.tick(60) / 1000
+
+pygame.quit()
