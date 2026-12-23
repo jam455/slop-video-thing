@@ -13,11 +13,12 @@ def ball_create():
     """Create a number of balls as requested"""
 
     # n = int(input("How many balls to start?: "))
-    n = 50
+    n = 10
     print(f"number of balls to be generated: {n}")
     # creates a ball's velocity in 2D
     my_balls_speed_list = []
     my_balls_pos_list = []
+    ball_colour = []
     for i in range(n):
         # spawn in my balls, centrally on the screen
         velocity = [np.random.normal(0,5),
@@ -25,12 +26,14 @@ def ball_create():
         # creates a ball's position in 2D
         position  = [np.random.normal(screen.get_width() / 2, screen.get_width() / 10),
                      np.random.normal(screen.get_height() / 2, screen.get_height() / 10)]
+        col = "white"
+        ball_colour.append(col)
         my_balls_speed_list.append(velocity)
         my_balls_pos_list.append(position)
 
-    return my_balls_speed_list, my_balls_pos_list
+    return my_balls_speed_list, my_balls_pos_list, ball_colour
 
-ball_speed, ball_pos = ball_create()
+ball_speed, ball_pos, ball_col = ball_create()
 
 
 def update_my_balls():
@@ -64,11 +67,25 @@ def update_my_balls():
 
 
 
+    # generate an infected ball
+    ball_col[0] = "blue"
 
+    for i, pos1 in enumerate(ball_pos):
+        for j, pos2 in enumerate(ball_pos):
+            if i != j and abs(pos2[0] - pos1[0]) < 20 and abs(pos2[1] - pos1[1]) < 20:
+                ball_col[i] = "blue"
+                ball_col[j] = "blue"
 
+    x = 0
     # show my balls in screen
+
     for pos in ball_pos:
-        pygame.draw.circle(screen, "white", pos, 10)
+        pygame.draw.circle(screen, ball_col[x], pos, 10)
+        x+=1
+
+
+
+
 
 
 
@@ -90,6 +107,7 @@ while running:
 
     # draws my balls in motion
     update_my_balls()
+
 
     # display ball onscreen
     pygame.display.flip()
