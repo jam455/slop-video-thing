@@ -13,7 +13,7 @@ def ball_create():
     """Create a number of balls as requested"""
 
     # n = int(input("How many balls to start?: "))
-    n = 10
+    n = 80
     print(f"number of balls to be generated: {n}")
     # creates a ball's velocity in 2D
     my_balls_speed_list = []
@@ -26,7 +26,7 @@ def ball_create():
         # creates a ball's position in 2D
         position  = [np.random.normal(screen.get_width() / 2, screen.get_width() / 10),
                      np.random.normal(screen.get_height() / 2, screen.get_height() / 10)]
-        col = "white"
+        col = "blue"
         ball_colour.append(col)
         my_balls_speed_list.append(velocity)
         my_balls_pos_list.append(position)
@@ -44,8 +44,8 @@ def update_my_balls():
     x = 0
     for pos in ball_pos:
         # updates the speeds of the balls
-        pos[0] += ball_speed[x][0] * 0.5
-        pos[1] += (ball_speed[x][1] * 0.5)
+        pos[0] += ball_speed[x][0] * 1
+        pos[1] += (ball_speed[x][1] * 1)
 
         # handles colliding with a screen edge
         if pos[0]+10 >= screen.get_width() or pos[0]-10 <= 0:
@@ -66,7 +66,7 @@ def update_my_balls():
     # checking ball collision
 
     # if all the balls are the same colour start the initial infection
-        if set(ball_col) == {"white"}:
+        if set(ball_col) == {"red"}:
             ball_col[0] = "blue"
 
         if ball_col[0] == "blue":
@@ -74,21 +74,26 @@ def update_my_balls():
             for i, pos1 in enumerate(ball_pos):
                 for j, pos2 in enumerate(ball_pos):
                     if i != j and abs(pos2[0] - pos1[0]) < 20 and abs(pos2[1] - pos1[1]) < 20:
-                        ball_col[i] = "blue"
-                        ball_col[j] = "blue"
+                        if ball_col[i] == "blue" or ball_col[j] == "blue":
+                            ball_col[i] = "blue"
+                            ball_col[j] = "blue"
+                        
 
 
+    # infection reversal
         if set(ball_col) == {"blue"}:
-            ball_col[0] = "white"
+            ball_col[0] = "red"
 
-        if ball_col[0] == "white":
+        if ball_col[0] == "red":
             # spread infection
             for i, pos1 in enumerate(ball_pos):
                 for j, pos2 in enumerate(ball_pos):
                     if i != j and abs(pos2[0] - pos1[0]) < 20 and abs(pos2[1] - pos1[1]) < 20:
-                        ball_col[i] = "white"
-                        ball_col[j] = "white"
+                        if ball_col[i] == "red" or ball_col[j] == "red":
+                            ball_col[i] = "red"
+                            ball_col[j] = "red"
 
+        
 
     # show my balls in screen
     x = 0
