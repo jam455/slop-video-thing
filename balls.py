@@ -6,24 +6,25 @@ import numpy as np
 
 # setup pygame
 pygame.init()
-screen = pygame.display.set_mode((1000, 1000))
+screen = pygame.display.set_mode((1280, 1280))
 
 
 def ball_create():
     """Create a number of balls as requested"""
 
-    n = int(input("How many balls to start?: "))
+    # n = int(input("How many balls to start?: "))
+    n = 50
     print(f"number of balls to be generated: {n}")
     # creates a ball's velocity in 2D
     my_balls_speed_list = []
     my_balls_pos_list = []
     for i in range(n):
         # spawn in my balls, centrally on the screen
-        velocity = [np.random.normal(5,2),
-                    np.random.normal(5,2)]
+        velocity = [np.random.normal(0,5),
+                    np.random.normal(0,5)]
         # creates a ball's position in 2D
-        position  = [np.random.normal(screen.get_width() / 2, screen.get_width() / 4),
-                     np.random.normal(screen.get_width() / 2, screen.get_width() / 4)]
+        position  = [np.random.normal(screen.get_width() / 2, screen.get_width() / 10),
+                     np.random.normal(screen.get_height() / 2, screen.get_height() / 10)]
         my_balls_speed_list.append(velocity)
         my_balls_pos_list.append(position)
 
@@ -36,15 +37,38 @@ def update_my_balls():
     """Update the velocity and position of my balls"""
 
     # using suvat for the updates
+    # and solves the collision with the screen walls
+    x = 0
     for pos in ball_pos:
-        x = 0
-        pos[0] += ball_speed[x][0] * dt
-        pos[1] += ball_speed[x][0] * dt
-        x += 1
+        # updates the speeds of the balls
+        pos[0] += ball_speed[x][0] * 0.5
+        pos[1] += (ball_speed[x][1] * 0.5)
+
+        # handles colliding with a screen edge
+        if pos[0]+10 >= screen.get_width() or pos[0]-10 <= 0:
+            ball_speed[x][0] *= -1
+            # corrects position if colliding a screen edge
+            if pos[0]+10 > screen.get_width():
+                pos[0] = screen.get_width() - 10
+            if pos[0]-10 < 0:
+                pos[0] = 10
+
+        if pos[1]+10 > screen.get_height() or pos[1]-10 < 0:
+            ball_speed[x][1] *= -1
+            if pos[1]+10 > screen.get_height():
+                pos[1] = screen.get_height() - 10
+            if pos[1]-10 < 0:
+                pos[1] = 10
+        x = x + 1
+    # checking ball collision
+
+
+
+
+
     # show my balls in screen
     for pos in ball_pos:
-        pygame.draw.circle(screen, (255, 255, 255), pos, 50)
-
+        pygame.draw.circle(screen, "white", pos, 10)
 
 
 
@@ -73,3 +97,4 @@ while running:
     dt = clock.tick(60) / 1000
 
 pygame.quit()
+
