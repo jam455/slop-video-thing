@@ -6,7 +6,7 @@ import numpy as np
 
 # setup pygame
 pygame.init()
-screen = pygame.display.set_mode((1280, 1280))
+screen = pygame.display.set_mode((1300, 1300))
 
 
 def ball_create():
@@ -65,20 +65,33 @@ def update_my_balls():
         x = x + 1
     # checking ball collision
 
+    # if all the balls are the same colour start the initial infection
+        if set(ball_col) == {"white"}:
+            ball_col[0] = "blue"
+
+        if ball_col[0] == "blue":
+            # spread infection
+            for i, pos1 in enumerate(ball_pos):
+                for j, pos2 in enumerate(ball_pos):
+                    if i != j and abs(pos2[0] - pos1[0]) < 20 and abs(pos2[1] - pos1[1]) < 20:
+                        ball_col[i] = "blue"
+                        ball_col[j] = "blue"
 
 
-    # generate an infected ball
-    ball_col[0] = "blue"
+        if set(ball_col) == {"blue"}:
+            ball_col[0] = "white"
 
-    for i, pos1 in enumerate(ball_pos):
-        for j, pos2 in enumerate(ball_pos):
-            if i != j and abs(pos2[0] - pos1[0]) < 20 and abs(pos2[1] - pos1[1]) < 20:
-                ball_col[i] = "blue"
-                ball_col[j] = "blue"
+        if ball_col[0] == "white":
+            # spread infection
+            for i, pos1 in enumerate(ball_pos):
+                for j, pos2 in enumerate(ball_pos):
+                    if i != j and abs(pos2[0] - pos1[0]) < 20 and abs(pos2[1] - pos1[1]) < 20:
+                        ball_col[i] = "white"
+                        ball_col[j] = "white"
 
-    x = 0
+
     # show my balls in screen
-
+    x = 0
     for pos in ball_pos:
         pygame.draw.circle(screen, ball_col[x], pos, 10)
         x+=1
